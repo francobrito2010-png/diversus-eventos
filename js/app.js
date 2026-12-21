@@ -118,6 +118,23 @@ form.addEventListener('submit', e => {
   window.open('https://wa.me/351919567925?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 });
 
+/* ---------- Faixa ondulada: desliza devagar e acelera com o scroll ---------- */
+const ft = $('#faixaTxt');
+if (ft && !calmo) {
+  const svgT = ft.parentElement, metade = () => svgT.getComputedTextLength() / 6;
+  let pos = 0, vel = 0, ultY = scrollY, M = 0;
+  const passo = () => {
+    if (!M) M = metade();
+    const dy = scrollY - ultY; ultY = scrollY;
+    vel += (dy * 0.25 - vel) * 0.08;
+    pos -= 0.35 + vel;
+    if (M) { pos %= M; if (pos > 0) pos -= M; }
+    ft.setAttribute('startOffset', pos.toFixed(1));
+    requestAnimationFrame(passo);
+  };
+  document.fonts ? document.fonts.ready.then(() => { M = metade(); requestAnimationFrame(passo); }) : requestAnimationFrame(passo);
+}
+
 /* ---------- Cookies + mapa ---------- */
 const ck = $('#cookies'), mapa = $('#mapa');
 const carregarMapa = () => { if (mapa.classList.contains('com-mapa')) return; const f = document.createElement('iframe');

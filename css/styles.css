@@ -74,11 +74,12 @@ h3{font-size:clamp(28px,3vw,40px)}
 .hero__desce::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:36px;background:var(--marfim);transform-origin:top;animation:linha 2.2s var(--ease) infinite}
 @keyframes linha{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* faixa */
-.faixa{background:var(--bosque);color:var(--marfim);overflow:hidden;padding:22px 0;border-top:1px solid rgba(201,164,92,.3)}
-.faixa__t{display:flex;width:max-content;gap:34px;align-items:center;animation:faixa 38s linear infinite;font:italic 400 clamp(24px,2.6vw,34px)/1 var(--serif)}
-.faixa i{color:var(--ouro);font-style:normal;font-size:16px}
-@keyframes faixa{to{transform:translateX(-50%)}}
+/* faixa ondulada */
+.faixa{background:linear-gradient(#f6efe0,#f1e6d1);position:relative;overflow:hidden;padding:4px 0}
+.faixa__svg{display:block;width:100%;height:clamp(120px,14vw,190px);overflow:visible}
+.faixa__svg text{font:italic 300 30px var(--serif);fill:#5f6e57;letter-spacing:.04em}
+.faixa__fio{stroke:#d9c39a;stroke-width:1;stroke-dasharray:2 7;opacity:.8}
+@media (max-width:700px){.faixa__svg text{font-size:40px}}}
 
 /* quinta */
 .quinta{display:grid;gap:clamp(48px,6vw,96px);align-items:center}
@@ -268,5 +269,5 @@ h3{font-size:clamp(28px,3vw,40px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero__desce::after{animation:none}
-  .faixa__t{animation:none}
+  
 }
