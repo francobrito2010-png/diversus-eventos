@@ -17,7 +17,7 @@ if (sobre && !visto) {
     try { sessionStorage.setItem('dv-convite', '1'); } catch (e) {}
     const fechar = () => { sobre.classList.add('fim'); document.body.style.overflow = ''; setTimeout(() => sobre.remove(), 1100); };
     if (rapido || calmo) return fechar();
-    sobre.classList.add('abre'); setTimeout(fechar, 2100);
+    sobre.classList.add("abre"); setTimeout(fechar, 3600);
   };
   $('#sobreSelo').onclick = () => entrar(false);
   $('#sobreSaltar').onclick = () => entrar(true);
