@@ -7,6 +7,23 @@ document.documentElement.classList.add('js');
 /* Galeria: lista única (ficheiro, descrição) */
 const GALERIA = window.GALERIA || [];
 
+/* ---------- Convite de entrada (uma vez por visita) ---------- */
+const sobre = $('#sobre');
+let visto = false; try { visto = sessionStorage.getItem('dv-convite') === '1'; } catch (e) {}
+if (sobre && !visto) {
+  sobre.hidden = false; document.body.style.overflow = 'hidden';
+  setTimeout(() => $('#sobreSelo').focus({ preventScroll: true }), 600);
+  const entrar = rapido => {
+    try { sessionStorage.setItem('dv-convite', '1'); } catch (e) {}
+    const fechar = () => { sobre.classList.add('fim'); document.body.style.overflow = ''; setTimeout(() => sobre.remove(), 1100); };
+    if (rapido || calmo) return fechar();
+    sobre.classList.add('abre'); setTimeout(fechar, 2100);
+  };
+  $('#sobreSelo').onclick = () => entrar(false);
+  $('#sobreSaltar').onclick = () => entrar(true);
+  sobre.addEventListener('keydown', e => { if (e.key === 'Escape') entrar(true); if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('#sobreSelo') ? $('#sobreSaltar') : $('#sobreSelo')).focus(); } });
+} else if (sobre) sobre.remove();
+
 /* ---------- Cabeçalho ---------- */
 const hdr = $('#hdr'), hero = $('.hero');
 const cab = () => hdr.classList.toggle('solido', scrollY > hero.offsetHeight - 90);
