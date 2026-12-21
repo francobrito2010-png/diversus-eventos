@@ -342,7 +342,7 @@ h3{font-size:clamp(28px,3vw,40px)}
 @keyframes surge{from{opacity:0;transform:translateY(6px)}}
 
 /* convite de entrada: portas com relevo em linho verde */
-.sobre{position:fixed;inset:0;z-index:200;background:#0e1611;transition:opacity 1s var(--ease),visibility 0s 1s}
+.sobre{position:fixed;inset:0;z-index:200;background:transparent;transition:opacity 1s var(--ease),visibility 0s 1s}
 .sobre[hidden]{display:none}
 .sobre.fim{opacity:0;visibility:hidden;pointer-events:none}
 .sobre__cena{position:absolute;inset:0;overflow:hidden;perspective:1600px}
@@ -399,3 +399,7 @@ h3{font-size:clamp(28px,3vw,40px)}
 @media (max-width:600px){.orc__rosas{right:-6px;top:-46px;width:120px}.orc__envelope{padding:0 6px}}
 @media (prefers-reduced-motion:reduce){.orc__seda{animation:none}}
 .svg-defs{position:absolute}
+.orc__rosa{position:absolute;z-index:3;width:clamp(150px,22vw,260px);height:auto;top:-150px;right:-90px;transform:rotate(18deg);filter:drop-shadow(0 14px 14px rgba(30,40,30,.22));pointer-events:none}
+.orc__rosa--b{top:auto;right:auto;bottom:-40px;left:-80px;width:clamp(120px,16vw,200px);transform:rotate(-130deg) scaleX(-1)}
+@media (max-width:600px){.orc__rosa{width:120px;top:-110px;right:-20px}.orc__rosa--b{width:100px;left:-30px;bottom:-50px}}
+@media (max-width:600px){.orc__rosa{width:96px;top:-64px;right:-14px}.orc__rosa--b{width:90px}.orc__script{padding:0 70px 0 0;font-size:40px}}
