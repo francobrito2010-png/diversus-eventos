@@ -105,12 +105,39 @@ observar();
 
 /* ---------- Orçamento → WhatsApp (não guarda nada) ---------- */
 const form = $('#form'), erro = $('#erro');
-form.data.min = new Date().toISOString().slice(0, 10);
+/* Calendário de disponibilidade (ocupados de exemplo, estáveis por data) */
+const calDias = $('#calDias'), calMes = $('#calMes'), calEsc = $('#calEscolha');
+const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+let vista = new Date(hoje.getFullYear(), hoje.getMonth(), 1), escolhida = null;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const ocupado = d => { const n = d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate(); const dow = d.getDay(); const h = (n * 2654435761 >>> 0) % 100; return dow === 6 ? h < 55 : dow === 0 ? h < 30 : dow === 5 ? h < 20 : h < 6; };
+const desenhar = () => {
+  { const m = vista.toLocaleDateString('pt-PT', { month: 'long' }); calMes.textContent = m[0].toUpperCase() + m.slice(1) + ' ' + vista.getFullYear(); }
+  $('.cal__nav[data-m="-1"]').disabled = vista <= new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+  calDias.replaceChildren();
+  const vazio = (vista.getDay() + 6) % 7;
+  for (let i = 0; i < vazio; i++) calDias.append(document.createElement('span'));
+  const fim = new Date(vista.getFullYear(), vista.getMonth() + 1, 0).getDate();
+  for (let d = 1; d <= fim; d++) {
+    const dt = new Date(vista.getFullYear(), vista.getMonth(), d), fds = dt.getDay() === 6 || dt.getDay() === 0;
+    const longo = dt.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' });
+    if (dt < hoje) { const s = document.createElement('span'); s.className = 'passado'; s.textContent = d; calDias.append(s); continue; }
+    if (ocupado(dt)) { const s = document.createElement('span'); s.className = 'ocup' + (fds ? ' fds' : ''); s.textContent = d; s.setAttribute('aria-label', longo + ', ocupado'); s.setAttribute('role', 'img'); calDias.append(s); continue; }
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = d; b.className = 'surge' + (fds ? ' fds' : '');
+    b.style.animationDelay = (d * 12) + 'ms';
+    b.setAttribute('aria-label', longo + ', disponível'); b.setAttribute('aria-pressed', escolhida === iso(dt));
+    b.onclick = () => { escolhida = iso(dt); form.data.value = escolhida; calEsc.textContent = dt.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      $$('button', calDias).forEach(x => x.setAttribute('aria-pressed', x === b)); erro.textContent = ''; };
+    calDias.append(b);
+  }
+};
+$$('.cal__nav').forEach(b => b.onclick = () => { vista = new Date(vista.getFullYear(), vista.getMonth() + +b.dataset.m, 1); desenhar(); });
+desenhar();
 $$('[data-tipo]').forEach(a => a.addEventListener('click', () => { const r = $(`input[value="${a.dataset.tipo}"]`, form); if (r) r.checked = true; }));
 form.addEventListener('submit', e => {
   e.preventDefault();
   const tipo = form.tipo.value, nome = form.nome.value.trim(), conv = form.conv.value, data = form.data.value;
-  const falta = !tipo ? [$('input[name=tipo]', form), 'o tipo de evento'] : !data ? [form.data, 'a data'] : !(conv > 0) ? [form.conv, 'o número de convidados'] : !nome ? [form.nome, 'o seu nome'] : null;
+  const falta = !tipo ? [$('input[name=tipo]', form), 'o tipo de evento'] : !data ? [$('.cal__dias button') || form.conv, 'a data no calendário'] : !(conv > 0) ? [form.conv, 'o número de convidados'] : !nome ? [form.nome, 'o seu nome'] : null;
   if (falta) { erro.textContent = 'Falta indicar ' + falta[1] + '.'; falta[0].focus(); return; }
   erro.textContent = '';
   const d = new Date(data + 'T12:00').toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });

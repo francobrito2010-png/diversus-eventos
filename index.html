@@ -63,12 +63,8 @@
   <a class="hero__desce" href="#quinta">Descobrir</a>
 </section>
 
-<div class="faixa" aria-hidden="true">
-  <svg class="faixa__svg" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMid slice">
-    <path id="onda" d="M-40,92 C200,40 420,140 720,88 S1240,36 1480,92" fill="none"/>
-    <path class="faixa__fio" d="M-40,120 C200,68 420,168 720,116 S1240,64 1480,120" fill="none"/>
-    <text><textPath href="#onda" id="faixaTxt">Casamentos ✦ Batizados ✦ Aniversários ✦ Jardim ✦ Tenda exterior ✦ Salão ✦ Pista de dança ✦ Casamentos ✦ Batizados ✦ Aniversários ✦ Jardim ✦ Tenda exterior ✦ Salão ✦ Pista de dança ✦ Casamentos ✦ Batizados ✦ Aniversários ✦ Jardim ✦ Tenda exterior ✦ Salão ✦ Pista de dança ✦ Casamentos ✦ Batizados ✦ Aniversários ✦ Jardim ✦ Tenda exterior ✦ Salão ✦ Pista de dança ✦ Casamentos ✦ Batizados ✦ Aniversários ✦ Jardim ✦ Tenda exterior ✦ Salão ✦ Pista de dança ✦ Casamentos ✦ Batizados ✦ Aniversários ✦ Jardim ✦ Tenda exterior ✦ Salão ✦ Pista de dança ✦ </textPath></text>
-  </svg>
+<div class="laco" aria-hidden="true">
+  <div class="laco__fita"><div class="laco__t"><div class="laco__pista"><span>Casamentos</span><i>❦</i><span>Batizados</span><i>❦</i><span>Aniversários</span><i>❦</i><span>Jardim</span><i>❦</i><span>Tenda exterior</span><i>❦</i><span>Salão</span><i>❦</i><span>Pista de dança</span><i>❦</i><span>Casamentos</span><i>❦</i><span>Batizados</span><i>❦</i><span>Aniversários</span><i>❦</i><span>Jardim</span><i>❦</i><span>Tenda exterior</span><i>❦</i><span>Salão</span><i>❦</i><span>Pista de dança</span><i>❦</i><span>Casamentos</span><i>❦</i><span>Batizados</span><i>❦</i><span>Aniversários</span><i>❦</i><span>Jardim</span><i>❦</i><span>Tenda exterior</span><i>❦</i><span>Salão</span><i>❦</i><span>Pista de dança</span><i>❦</i></div></div></div>
 </div>
 
 <section class="quinta sec" id="quinta">
@@ -198,9 +194,17 @@
         <label><input type="radio" name="tipo" value="Aniversário"><span>Aniversário</span></label>
         <label><input type="radio" name="tipo" value="Outro evento"><span>Outro</span></label>
       </fieldset>
-      <label class="campo"><span>Data prevista</span><input type="date" name="data" required></label>
+      <div class="cal" id="cal">
+        <div class="cal__topo"><span class="cal__rot">Escolha a data</span><span class="cal__escolha" id="calEscolha" aria-live="polite">Nenhuma data escolhida</span></div>
+        <div class="cal__cab"><button type="button" class="cal__nav" data-m="-1" aria-label="Mês anterior">‹</button><p class="cal__mes" id="calMes"></p><button type="button" class="cal__nav" data-m="1" aria-label="Mês seguinte">›</button></div>
+        <div class="cal__sem" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+        <div class="cal__dias" id="calDias"></div>
+        <div class="cal__leg"><span class="l-livre">Disponível</span><span class="l-ocup">Ocupado</span><span class="l-esc">A sua data</span></div>
+        <p class="cal__nota">Demonstração: os dias ocupados são de exemplo.</p>
+        <input type="hidden" name="data">
+      </div>
       <label class="campo"><span>Convidados</span><input type="number" name="conv" min="10" max="400" inputmode="numeric" placeholder="ex.: 150" required></label>
-      <label class="campo campo--full"><span>O seu nome</span><input type="text" name="nome" maxlength="60" autocomplete="name" required></label>
+      <label class="campo"><span>O seu nome</span><input type="text" name="nome" maxlength="60" autocomplete="name" required></label>
       <p class="form__erro" id="erro" role="alert"></p>
       <button class="btn btn--ouro btn--grande" type="submit">Enviar pelo WhatsApp</button>
       <p class="form__nota">Não guardamos dados neste site. Prefere ligar? <a href="tel:+351919567925">919 567 925</a></p>
