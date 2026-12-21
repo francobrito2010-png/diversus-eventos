@@ -398,3 +398,4 @@ h3{font-size:clamp(28px,3vw,40px)}
 .cal__escolha{font-family:"Playfair Display",serif}
 @media (max-width:600px){.orc__rosas{right:-6px;top:-46px;width:120px}.orc__envelope{padding:0 6px}}
 @media (prefers-reduced-motion:reduce){.orc__seda{animation:none}}
+.svg-defs{position:absolute}
