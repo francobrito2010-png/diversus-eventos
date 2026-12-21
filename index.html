@@ -25,8 +25,8 @@
 <link rel="icon" href="img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="img/hero-1.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Archivo:wdth,wght@62..125,300..600&display=swap">
+<link rel="preload" as="image" href="img/hero-poster.webp">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EventVenue","name":"Diversus Eventos","telephone":"+351919567925","address":{"@type":"PostalAddress","streetAddress":"Rua Comandante Sacadura Cabral 34, Quinta da Piedade","postalCode":"2660-071","addressLocality":"Loures","addressCountry":"PT"},"maximumAttendeeCapacity":220,"sameAs":["https://www.instagram.com/diversuseventos/","https://www.instagram.com/diversus.aluguer.decor/"]}
@@ -36,44 +36,31 @@
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 
 <header class="hdr" id="hdr">
-  <a class="marca" href="#top" aria-label="Diversus Eventos, voltar ao início">
-    <span class="marca__mono" aria-hidden="true">DE</span>
-    <span class="marca__txt">Diversus<small>Eventos</small></span>
-  </a>
-  <nav class="hdr__nav" aria-label="Principal">
-    <a href="#quinta">A quinta</a><a href="#eventos">Eventos</a><a href="#espacos">Espaços</a><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a>
-  </nav>
-  <a class="btn btn--ouro hdr__cta" href="#orcamento">Pedir orçamento</a>
-  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  <a class="marca" href="#top" aria-label="Diversus Eventos, voltar ao início">Diversus<small>Eventos</small></a>
+  <button class="menu-btn" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span class="menu-btn__t">Menu</span><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </header>
 
 <div class="drawer" id="drawer" hidden>
-  <nav aria-label="Menu">
-    <a href="#quinta">A quinta</a><a href="#eventos">Eventos</a><a href="#espacos">Espaços</a><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#faq">Perguntas</a><a href="#orcamento">Orçamento</a>
-  </nav>
-  <div class="drawer__pe"><a href="tel:+351919567925">919 567 925</a><a href="https://www.instagram.com/diversuseventos/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="drawer__veu" data-fecha></div>
+  <div class="drawer__painel" role="dialog" aria-label="Menu">
+    <div class="drawer__topo"><span class="drawer__marca">Diversus</span><button class="drawer__x" data-fecha aria-label="Fechar menu">✕</button></div>
+    <nav aria-label="Menu">
+      <a href="#quinta">A quinta</a><a href="#eventos">Eventos</a><a href="#espacos">Espaços</a><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#orcamento">Pedir orçamento</a>
+    </nav>
+    <div class="drawer__pe"><a href="tel:+351919567925">919 567 925</a><a href="https://www.instagram.com/diversuseventos/" target="_blank" rel="noopener">@diversuseventos</a></div>
+  </div>
 </div>
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="hero__slides" id="slides" aria-hidden="true">
-    <img src="img/hero-1.webp" alt="" class="on" fetchpriority="high">
-    <img data-src="img/hero-2.webp" alt="">
-    <img data-src="img/hero-3.webp" alt="">
-    <img data-src="img/hero-4.webp" alt="">
-  </div>
+  <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.webp" aria-hidden="true" data-movil="img/hero-movil.mp4" data-pc="img/hero.mp4"></video>
   <div class="hero__veu"></div>
   <div class="hero__txt">
-    <p class="hero__lugar"><span>Quinta da Piedade</span><span>Loures</span></p>
-    <h1><span class="h1-l">A sua festa,</span> <em class="h1-l">no nosso jardim.</em></h1>
-    <p class="hero__sub">Casamentos, batizados e aniversários com jardim, tenda, salão e pista de dança. Tudo no mesmo sítio.</p>
-    <div class="hero__ctas">
-      <a class="btn btn--ouro" href="#orcamento">Pedir orçamento</a>
-      <a class="btn btn--linha" href="#espacos">Conhecer a quinta</a>
-    </div>
+    <h1>A sua festa,<br>no nosso jardim</h1>
+    <p class="hero__lugar">Quinta de eventos · Loures</p>
   </div>
-  <div class="hero__dots" id="heroDots" aria-label="Fotografias do topo"></div>
-  <a class="hero__desce" href="#quinta" aria-label="Descer para a quinta"><span></span></a>
+  <button class="hero__som" id="heroPausa" aria-label="Pausar vídeo">Pausa</button>
+  <a class="hero__desce" href="#quinta">Descobrir</a>
 </section>
 
 <div class="faixa" aria-hidden="true"><div class="faixa__t">

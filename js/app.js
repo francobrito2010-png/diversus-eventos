@@ -15,31 +15,27 @@ const cab = () => hdr.classList.toggle('solido', scrollY > hero.offsetHeight - 9
 const burger = $('#burger'), drawer = $('#drawer');
 const menu = v => {
   if (v) drawer.hidden = false;
-  requestAnimationFrame(() => drawer.classList.toggle('on', v));
+  requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.toggle('on', v)));
   burger.setAttribute('aria-expanded', v);
-  burger.setAttribute('aria-label', v ? 'Fechar menu' : 'Abrir menu');
-  document.body.classList.toggle('menu-aberto', v);
   document.body.style.overflow = v ? 'hidden' : '';
-  if (!v) setTimeout(() => { if (!drawer.classList.contains('on')) drawer.hidden = true; }, 700);
-  else setTimeout(() => $('a', drawer).focus(), 300);
+  if (!v) { setTimeout(() => { if (!drawer.classList.contains('on')) drawer.hidden = true; }, 650); burger.focus(); }
+  else setTimeout(() => $('.drawer__x', drawer).focus(), 350);
 };
-burger.onclick = () => menu(burger.getAttribute('aria-expanded') !== 'true');
-$$('a', drawer).forEach((a, i) => { a.style.transitionDelay = (0.15 + i * 0.05) + 's'; a.addEventListener('click', () => menu(false)); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (drawer.classList.contains('on')) menu(false); if (!lb.hidden) fecharLb(); } });
+burger.onclick = () => menu(true);
+$$('[data-fecha]', drawer).forEach(b => b.onclick = () => menu(false));
+$$('nav a', drawer).forEach((a, i) => { a.style.transitionDelay = (0.2 + i * 0.05) + 's'; a.addEventListener('click', () => menu(false)); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (drawer.classList.contains('on')) menu(false); if (!lb.hidden) fecharLb(); }
+  if (e.key === 'Tab' && drawer.classList.contains('on')) { const f = $$('a,button', $('.drawer__painel')), p = f[0], u = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); } else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); } }
+});
 
-/* ---------- Hero: slides com Ken Burns ---------- */
-const slides = $$('#slides img'), dots = $('#heroDots');
-let atual = 0, timer;
-slides.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Fotografia ' + (i + 1)); b.onclick = () => { ir(i); auto(); }; dots.append(b); });
-const ir = i => {
-  const nova = slides[i]; if (nova.dataset.src) { nova.src = nova.dataset.src; delete nova.dataset.src; }
-  slides[atual].classList.remove('on'); nova.classList.add('on'); atual = i;
-  $$('button', dots).forEach((b, j) => b.setAttribute('aria-current', j === i));
-  const prox = slides[(i + 1) % slides.length]; if (prox.dataset.src) { prox.src = prox.dataset.src; delete prox.dataset.src; }
-};
-const auto = () => { clearInterval(timer); if (!calmo) timer = setInterval(() => ir((atual + 1) % slides.length), 6000); };
-ir(0); auto();
-document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : auto());
+/* ---------- Hero: vídeo (versão leve no telemóvel) ---------- */
+const vid = $('#heroVideo'), pausa = $('#heroPausa');
+vid.src = innerWidth <= 700 ? vid.dataset.movil : vid.dataset.pc;
+const rotulo = p => { pausa.textContent = p ? 'Ver vídeo' : 'Pausa'; pausa.setAttribute('aria-label', p ? 'Reproduzir vídeo' : 'Pausar vídeo'); };
+if (calmo) { vid.removeAttribute('autoplay'); vid.pause(); rotulo(true); } else vid.play().catch(() => rotulo(true));
+pausa.onclick = () => { if (vid.paused) { vid.play(); rotulo(false); } else { vid.pause(); rotulo(true); } };
 
 /* ---------- Aparições ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
@@ -131,5 +127,5 @@ let pref = null; try { pref = localStorage.getItem('dv-ck'); } catch (e) {}
 const guardar = v => { try { localStorage.setItem('dv-ck', v); } catch (e) {} ck.hidden = true; if (v === 'sim') carregarMapa(); };
 if (!pref) setTimeout(() => { ck.hidden = false; }, 1500); else if (pref === 'sim') carregarMapa();
 $('#ckSim').onclick = () => guardar('sim'); $('#ckNao').onclick = () => guardar('nao');
-$('#mapaBtn').onclick = () => guardar('sim');
+const mb = $('#mapaBtn'); if (mb) mb.onclick = () => guardar('sim');
 })();
