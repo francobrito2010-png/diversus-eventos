@@ -118,6 +118,10 @@ form.addEventListener('submit', e => {
   window.open('https://wa.me/351919567925?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 });
 
+/* ---------- Reels do Instagram: só carregam quando se aproximam ---------- */
+const ioR = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const f = e.target; f.src = f.dataset.src; ioR.unobserve(f); } }), { rootMargin: '300px 600px' });
+$$('.reel iframe').forEach(f => ioR.observe(f));
+
 /* ---------- Faixa ondulada: desliza devagar e acelera com o scroll ---------- */
 const ft = $('#faixaTxt');
 if (ft && !calmo) {
