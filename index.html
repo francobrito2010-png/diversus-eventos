@@ -25,7 +25,7 @@
 <link rel="icon" href="img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Archivo:wdth,wght@62..125,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;1,400&family=Archivo:wdth,wght@62..125,300..600&display=swap">
 <link rel="preload" as="image" href="img/hero-poster.webp">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
@@ -200,10 +200,19 @@
 </section>
 
 <section class="orc" id="orcamento" aria-labelledby="t-orc">
-  <img class="orc__fundo" src="img/orc.webp" alt="" loading="lazy">
+  <div class="orc__seda" aria-hidden="true"></div>
+  <p class="orc__script">Reserve o seu dia</p>
+  <div class="orc__envelope">
+  <span class="env__fundo" aria-hidden="true"></span>
   <div class="orc__caixa">
+    <svg class="orc__rosas" viewBox="0 0 260 200" aria-hidden="true"><defs><g id="rs"><g class="rosa" fill="none" stroke="#b49c96" stroke-width="1.3"><path fill="#fbf2ee" stroke="#c4aca6" d="M0-34C22-36 38-20 36 2 34 26 12 38-6 36-28 33-40 14-36-6-33-24-18-33 0-34Z"/><path d="M-30-4C-26-24-6-30 10-24 26-18 30 2 20 16"/><path d="M-22 14C-28 0-20-16-6-18 8-20 18-10 16 2 14 12 4 18-6 16"/><path d="M-8 8C-14 0-8-10 2-10 10-10 12-2 8 4 4 8-2 8-4 4"/><path d="M-36-6C-44 8-34 30-12 34M36 2C44 18 30 36 10 36"/></g></g><g id="fl"><path fill="#aebd9f" stroke="#6f8466" d="M0 0C10-14 30-16 42-8 30 4 12 6 0 0Z"/><path fill="none" stroke="#6f8466" d="M2 0 40-8"/></g></defs>
+<path class="h" d="M40 190C70 150 90 120 120 96M120 96C150 80 180 76 214 60M120 96C116 70 124 44 140 24"/>
+<use href="#fl" transform="translate(70 160) rotate(-50)"/><use href="#fl" transform="translate(170 70) rotate(-20) scale(.9)"/><use href="#fl" transform="translate(132 50) rotate(-110) scale(.8)"/><use href="#fl" transform="translate(96 126) rotate(160) scale(.85)"/>
+<use href="#rs" transform="translate(120 100) scale(1.15)"/><use href="#rs" transform="translate(205 60) scale(.8) rotate(25)"/><use href="#rs" transform="translate(140 28) scale(.6) rotate(-30)"/>
+<g class="bot"><circle cx="60" cy="176" r="5"/><circle cx="230" cy="48" r="4"/><circle cx="150" cy="10" r="3.5"/></g></svg>
+    <div class="orc__moldura">
     <p class="olho">Orçamento</p>
-    <h2 id="t-orc">Conte-nos a sua festa</h2>
+    <h2 id="t-orc">Datas disponíveis</h2>
     <p class="orc__sub">Quatro perguntas e a mensagem segue pronta para o WhatsApp.</p>
     <form class="form" id="form" novalidate>
       <fieldset class="tipos"><legend>Tipo de evento</legend>
@@ -227,6 +236,9 @@
       <button class="btn btn--ouro btn--grande" type="submit">Enviar pelo WhatsApp</button>
       <p class="form__nota">Não guardamos dados neste site. Prefere ligar? <a href="tel:+351919567925">919 567 925</a></p>
     </form>
+    </div>
+  </div>
+  <span class="env__bolso" aria-hidden="true"></span>
   </div>
 </section>
 
