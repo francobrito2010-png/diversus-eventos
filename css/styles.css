@@ -403,3 +403,14 @@ h3{font-size:clamp(28px,3vw,40px)}
 .orc__rosa--b{top:auto;right:auto;bottom:-40px;left:-80px;width:clamp(120px,16vw,200px);transform:rotate(-130deg) scaleX(-1)}
 @media (max-width:600px){.orc__rosa{width:120px;top:-110px;right:-20px}.orc__rosa--b{width:100px;left:-30px;bottom:-50px}}
 @media (max-width:600px){.orc__rosa{width:96px;top:-64px;right:-14px}.orc__rosa--b{width:90px}.orc__script{padding:0 70px 0 0;font-size:40px}}
+/* seda: papel ampliado ~11x = pregas suaves, a descer */
+.orc{background:#f6f5f2}
+.orc__seda{background:url(../img/seda.jpg) 50% 0/1100% auto no-repeat;animation:seda2 40s ease-in-out infinite alternate;opacity:1}
+.orc__seda::after{background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(255,255,255,.35))}
+@keyframes seda2{from{background-position:48% 0%}to{background-position:52% 100%}}
+.orc__sombra{position:absolute;z-index:-1;left:-6%;top:4%;width:min(60vw,700px);opacity:.35;pointer-events:none;animation:balanco 9s ease-in-out infinite alternate}
+@keyframes balanco{to{transform:rotate(2deg) translate(10px,6px)}}
+.orc__rosa{transform:rotate(8deg);top:-170px;right:-120px;width:clamp(200px,26vw,320px)}
+.orc__rosa--b{transform:none;bottom:-30px;left:-70px;width:clamp(110px,13vw,170px)}
+@media (max-width:600px){.orc__rosa{width:150px;top:-100px;right:-40px}.orc__rosa--b{width:80px;left:-20px}.orc__sombra{width:90vw}}
+@media (prefers-reduced-motion:reduce){.orc__sombra{animation:none}}
